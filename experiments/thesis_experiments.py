@@ -171,6 +171,7 @@ def cross_validate(df, cols, kind):
     per_repeat = [metrics(y, oof[r]) for r in range(REPEATS)]
     out = {k: round(float(np.mean([m[k] for m in per_repeat])), 4) for k in per_repeat[0]}
     out["pr_auc_fold_std"] = round(float(np.std(fold_pr)), 4)
+    out["fold_pr_auc"] = [round(float(x), 4) for x in fold_pr]
     if epochs:
         out["mean_epochs"] = round(float(np.mean(epochs)), 1)
     return out, oof.mean(axis=0)
@@ -284,6 +285,33 @@ def main():
         print(name, comp[name])
     results["comparison"] = comp
     pd.DataFrame(oofs).assign(y=df["y"].to_numpy()).to_csv(OUT / "oof_predictions.csv", index=False)
+
+    # paired fold-by-fold comparison MLP vs LogReg (same folds)
+    if use_torch:
+        a = np.array(comp["MLP: 9 features (v2)"]["fold_pr_auc"]); b = np.array(comp["LogReg: 9 features (v2)"]["fold_pr_auc"])
+        d = a - b
+        results["paired_mlp_minus_logreg"] = {"mean_diff": round(float(d.mean()), 4), "std_diff": round(float(d.std(ddof=1)), 4),
+                                             "mlp_wins": int((d > 0).sum()), "folds": int(len(d))}
+        try:
+            from scipy.stats import wilcoxon
+            results["paired_mlp_minus_logreg"]["wilcoxon_p"] = round(float(wilcoxon(a, b).pvalue), 5)
+        except Exception as err:
+            results["paired_mlp_minus_logreg"]["wilcoxon_p"] = None
+
+    # temporal hold-out: train on the earliest 70% (by discovery time), test on the latest 30%
+    disc = pd.to_datetime(df["discovered_at"], errors="coerce", utc=True)
+    order = np.argsort(disc.to_numpy())
+    cut = int(len(order) * 0.7)
+    tr, te = order[:cut], order[cut:]
+    y_all = df["y"].to_numpy()
+    temporal = {"train_until": str(disc.iloc[tr].max()), "test_from": str(disc.iloc[te].min()),
+                "n_train": int(len(tr)), "n_test": int(len(te)), "test_viral": int(y_all[te].sum())}
+    Xv2 = matrix(df, V2)
+    p_lr, _ = fit_logreg(Xv2[tr], y_all[tr], Xv2[te]); temporal["LogReg v2"] = metrics(y_all[te], p_lr)
+    if use_torch:
+        p_mlp, _ = fit_mlp(Xv2[tr], y_all[tr], Xv2[te]); temporal["MLP v2"] = metrics(y_all[te], p_mlp)
+    results["temporal_holdout"] = temporal
+    print("temporal", temporal)
 
     # ---- 8.5 the 8-hour shift: same models on 0h features
     shift = {"LogReg 0h": cross_validate(df, H0, "logreg")[0], "LogReg 8h (v2)": comp["LogReg: 9 features (v2)"]}
