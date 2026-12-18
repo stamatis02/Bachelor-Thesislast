@@ -1,33 +1,31 @@
-2026-12-18 08:11:35 | INFO    | Engine online. Dataset=/home/runner/work/Bachelor-Thesislast/Bachelor-Thesislast/youtube_predictive_datasetss.xlsx | cycle=7200s | features=['log_views_per_minute', 'likes_per_view', 'comments_per_view', 'title_length', 'tags_count', 'log_views_per_sub_8h', 'log_subscribers', 'log_acceleration', 'log_duration']
-2026-12-18 08:11:35 | INFO    | ==============================================================================
-2026-12-18 08:11:35 | INFO    | CYCLE START | 2026-12-18T08:11:35Z
-2026-12-18 08:11:35 | INFO    | ==============================================================================
-2026-12-18 08:11:38 | INFO    | STAGE 1 | Ingesting brand-new videos (0-2h old)...
-2026-12-18 08:11:39 | DEBUG   |   seed 'documentary' -> 50 ids (50 new)
-2026-12-18 08:11:39 | DEBUG   |   seed 'review' -> 50 ids (50 new)
-2026-12-18 08:11:39 | DEBUG   |   seed 'podcast' -> 50 ids (49 new)
-2026-12-18 08:11:40 | DEBUG   |   seed 'recipe' -> 50 ids (50 new)
-2026-12-18 08:11:40 | DEBUG   |   seed 'reaction' -> 50 ids (48 new)
-2026-12-18 08:11:41 | DEBUG   |   fetched details for 247/247 candidates
-2026-12-18 08:11:41 | INFO    | STAGE 1 | Ingested 10 new videos (247 candidates screened). Dataset: 8207 rows.
-2026-12-18 08:11:48 | DEBUG   | Dataset saved (8207 rows).
-2026-12-18 08:11:48 | INFO    | STAGE 2/3 | Refreshing 5 videos at the 8h mark (1 batched calls).
-2026-12-18 08:11:48 | INFO    | STAGE 2/3 | 8h checkpoint: 5 updated, 0 dead.
-2026-12-18 08:11:55 | DEBUG   | Dataset saved (8207 rows).
-2026-12-18 08:11:55 | INFO    | STAGE 2/3 | Refreshing 25 videos at the 24h mark (1 batched calls).
-2026-12-18 08:11:55 | INFO    | STAGE 2/3 | 24h checkpoint: 24 updated, 1 dead.
-2026-12-18 08:12:01 | DEBUG   | Dataset saved (8207 rows).
-2026-12-18 08:12:02 | INFO    | STAGE 4 | Labelled 26 rows -> 1 viral / 25 non-viral (1 dead).
-2026-12-18 08:12:08 | DEBUG   | Dataset saved (8207 rows).
-2026-12-18 08:12:09 | INFO    | STAGE 5 | Training on 7057 rows (732 viral / 6325 non-viral), pos_weight=8.63, device=cpu
-2026-12-18 08:12:18 | INFO    |   Early stopping at epoch 45 (best val loss 0.4575).
-2026-12-18 08:12:18 | INFO    | STAGE 5 | CV baselines — logreg v2 ROC-AUC 0.9613 / PR-AUC 0.6623 | views/subs only ROC-AUC 0.9507
-2026-12-18 08:12:18 | INFO    | STAGE 5 | Validation — acc 0.888 | prec 0.480 | rec 0.966 | f1 0.641 | auc 0.9574
-2026-12-18 08:12:18 | DEBUG   | Artefacts persisted to /home/runner/work/Bachelor-Thesislast/Bachelor-Thesislast/models
-2026-12-18 08:12:18 | INFO    | STAGE 6 | Scored 5 videos — 2 flagged as likely viral (mean p=0.381).
-2026-12-18 08:12:25 | DEBUG   | Dataset saved (8207 rows).
-2026-12-18 08:12:25 | INFO    | ------------------------------------------------------------------------------
-2026-12-18 08:12:25 | INFO    | DASHBOARD | rows=8207 | pending=1132 | labelled=7075 (viral=736, 10.4%) | scored=7592
-2026-12-18 08:12:25 | INFO    | DASHBOARD | quota used=510/10000 units
-2026-12-18 08:12:25 | INFO    | ------------------------------------------------------------------------------
-2026-12-18 08:12:25 | INFO    | Exiting after a single cycle.
+2026-12-18 10:11:27 | INFO    | Engine online. Dataset=/home/runner/work/Bachelor-Thesislast/Bachelor-Thesislast/youtube_predictive_datasetss.xlsx | cycle=7200s | features=['log_views_per_minute', 'likes_per_view', 'comments_per_view', 'title_length', 'tags_count', 'log_views_per_sub_8h', 'log_subscribers', 'log_acceleration', 'log_duration']
+2026-12-18 10:11:27 | INFO    | ==============================================================================
+2026-12-18 10:11:27 | INFO    | CYCLE START | 2026-12-18T10:11:27Z
+2026-12-18 10:11:27 | INFO    | ==============================================================================
+2026-12-18 10:11:30 | INFO    | STAGE 1 | Ingesting brand-new videos (0-2h old)...
+2026-12-18 10:11:31 | DEBUG   |   seed 'interview' -> 50 ids (50 new)
+2026-12-18 10:11:31 | DEBUG   |   seed 'music' -> 50 ids (50 new)
+2026-12-18 10:11:32 | DEBUG   |   seed 'travel' -> 50 ids (50 new)
+2026-12-18 10:11:32 | DEBUG   |   seed 'highlights' -> 50 ids (50 new)
+2026-12-18 10:11:33 | DEBUG   |   fetched details for 200/200 candidates
+2026-12-18 10:11:33 | INFO    | STAGE 1 | Ingested 4 new videos (200 candidates screened). Dataset: 8211 rows.
+2026-12-18 10:11:40 | DEBUG   | Dataset saved (8211 rows).
+2026-12-18 10:11:40 | INFO    | STAGE 2/3 | No rows due at the 8h checkpoint.
+2026-12-18 10:11:47 | DEBUG   | Dataset saved (8211 rows).
+2026-12-18 10:11:47 | INFO    | STAGE 2/3 | Refreshing 6 videos at the 24h mark (1 batched calls).
+2026-12-18 10:11:47 | INFO    | STAGE 2/3 | 24h checkpoint: 6 updated, 0 dead.
+2026-12-18 10:11:54 | DEBUG   | Dataset saved (8211 rows).
+2026-12-18 10:11:54 | INFO    | STAGE 4 | Labelled 2 rows -> 2 viral / 0 non-viral (0 dead).
+2026-12-18 10:12:01 | DEBUG   | Dataset saved (8211 rows).
+2026-12-18 10:12:02 | INFO    | STAGE 5 | Training on 7059 rows (734 viral / 6325 non-viral), pos_weight=8.62, device=cpu
+2026-12-18 10:12:11 | INFO    |   Early stopping at epoch 47 (best val loss 0.4733).
+2026-12-18 10:12:11 | INFO    | STAGE 5 | CV baselines — logreg v2 ROC-AUC 0.9614 / PR-AUC 0.6637 | views/subs only ROC-AUC 0.9508
+2026-12-18 10:12:11 | INFO    | STAGE 5 | Validation — acc 0.910 | prec 0.539 | rec 0.939 | f1 0.685 | auc 0.9599
+2026-12-18 10:12:11 | DEBUG   | Artefacts persisted to /home/runner/work/Bachelor-Thesislast/Bachelor-Thesislast/models
+2026-12-18 10:12:11 | INFO    | STAGE 6 | No newly-8h videos awaiting a prediction.
+2026-12-18 10:12:18 | DEBUG   | Dataset saved (8211 rows).
+2026-12-18 10:12:18 | INFO    | ------------------------------------------------------------------------------
+2026-12-18 10:12:18 | INFO    | DASHBOARD | rows=8211 | pending=1134 | labelled=7077 (viral=738, 10.4%) | scored=7592
+2026-12-18 10:12:18 | INFO    | DASHBOARD | quota used=408/10000 units
+2026-12-18 10:12:18 | INFO    | ------------------------------------------------------------------------------
+2026-12-18 10:12:18 | INFO    | Exiting after a single cycle.
