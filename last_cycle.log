@@ -1,33 +1,33 @@
-2026-12-24 16:11:25 | INFO    | Engine online. Dataset=/home/runner/work/Bachelor-Thesislast/Bachelor-Thesislast/youtube_predictive_datasetss.xlsx | cycle=7200s | features=['log_views_per_minute', 'likes_per_view', 'comments_per_view', 'title_length', 'tags_count', 'log_views_per_sub_8h', 'log_subscribers', 'log_acceleration', 'log_duration']
-2026-12-24 16:11:25 | INFO    | ==============================================================================
-2026-12-24 16:11:25 | INFO    | CYCLE START | 2026-12-24T16:11:25Z
-2026-12-24 16:11:25 | INFO    | ==============================================================================
-2026-12-24 16:11:29 | INFO    | STAGE 1 | Ingesting brand-new videos (0-2h old)...
-2026-12-24 16:11:30 | DEBUG   |   seed 'reaction' -> 50 ids (50 new)
-2026-12-24 16:11:30 | DEBUG   |   seed 'travel' -> 50 ids (50 new)
-2026-12-24 16:11:31 | DEBUG   |   seed 'highlights' -> 50 ids (50 new)
-2026-12-24 16:11:31 | DEBUG   |   seed 'review' -> 50 ids (50 new)
-2026-12-24 16:11:32 | DEBUG   |   fetched details for 200/200 candidates
-2026-12-24 16:11:32 | INFO    | STAGE 1 | Ingested 10 new videos (200 candidates screened). Dataset: 9086 rows.
-2026-12-24 16:11:40 | DEBUG   | Dataset saved (9086 rows).
-2026-12-24 16:11:40 | INFO    | STAGE 2/3 | Refreshing 20 videos at the 8h mark (1 batched calls).
-2026-12-24 16:11:40 | INFO    | STAGE 2/3 | 8h checkpoint: 20 updated, 0 dead.
-2026-12-24 16:11:48 | DEBUG   | Dataset saved (9086 rows).
-2026-12-24 16:11:48 | INFO    | STAGE 2/3 | Refreshing 3 videos at the 24h mark (1 batched calls).
-2026-12-24 16:11:48 | INFO    | STAGE 2/3 | 24h checkpoint: 2 updated, 1 dead.
-2026-12-24 16:11:56 | DEBUG   | Dataset saved (9086 rows).
-2026-12-24 16:11:56 | INFO    | STAGE 4 | Labelled 6 rows -> 2 viral / 4 non-viral (0 dead).
-2026-12-24 16:12:03 | DEBUG   | Dataset saved (9086 rows).
-2026-12-24 16:12:04 | INFO    | STAGE 5 | Training on 7970 rows (829 viral / 7141 non-viral), pos_weight=8.62, device=cpu
-2026-12-24 16:12:15 | DEBUG   |   epoch  50 | train 0.3965 | val 0.5242
-2026-12-24 16:12:17 | INFO    |   Early stopping at epoch 62 (best val loss 0.4473).
-2026-12-24 16:12:17 | INFO    | STAGE 5 | CV baselines — logreg v2 ROC-AUC 0.96 / PR-AUC 0.66 | views/subs only ROC-AUC 0.9497
-2026-12-24 16:12:17 | INFO    | STAGE 5 | Validation — acc 0.913 | prec 0.547 | rec 0.952 | f1 0.695 | auc 0.9711
-2026-12-24 16:12:17 | DEBUG   | Artefacts persisted to /home/runner/work/Bachelor-Thesislast/Bachelor-Thesislast/models
-2026-12-24 16:12:17 | INFO    | STAGE 6 | Scored 20 videos — 2 flagged as likely viral (mean p=0.135).
-2026-12-24 16:12:25 | DEBUG   | Dataset saved (9086 rows).
-2026-12-24 16:12:25 | INFO    | ------------------------------------------------------------------------------
-2026-12-24 16:12:25 | INFO    | DASHBOARD | rows=9086 | pending=1098 | labelled=7988 (viral=833, 10.4%) | scored=8420
-2026-12-24 16:12:25 | INFO    | DASHBOARD | quota used=409/10000 units
-2026-12-24 16:12:25 | INFO    | ------------------------------------------------------------------------------
-2026-12-24 16:12:25 | INFO    | Exiting after a single cycle.
+2026-12-24 18:11:04 | INFO    | Engine online. Dataset=/home/runner/work/Bachelor-Thesislast/Bachelor-Thesislast/youtube_predictive_datasetss.xlsx | cycle=7200s | features=['log_views_per_minute', 'likes_per_view', 'comments_per_view', 'title_length', 'tags_count', 'log_views_per_sub_8h', 'log_subscribers', 'log_acceleration', 'log_duration']
+2026-12-24 18:11:04 | INFO    | ==============================================================================
+2026-12-24 18:11:04 | INFO    | CYCLE START | 2026-12-24T18:11:04Z
+2026-12-24 18:11:04 | INFO    | ==============================================================================
+2026-12-24 18:11:06 | INFO    | STAGE 1 | Ingesting brand-new videos (0-2h old)...
+2026-12-24 18:11:06 | DEBUG   |   seed 'unboxing' -> 50 ids (50 new)
+2026-12-24 18:11:07 | DEBUG   |   seed 'podcast' -> 50 ids (50 new)
+2026-12-24 18:11:07 | DEBUG   |   seed 'story' -> 50 ids (50 new)
+2026-12-24 18:11:07 | DEBUG   |   seed 'travel' -> 50 ids (49 new)
+2026-12-24 18:11:08 | DEBUG   |   seed 'explained' -> 50 ids (49 new)
+2026-12-24 18:11:08 | DEBUG   |   fetched details for 248/248 candidates
+2026-12-24 18:11:09 | INFO    | STAGE 1 | Ingested 10 new videos (248 candidates screened). Dataset: 9096 rows.
+2026-12-24 18:11:13 | DEBUG   | Dataset saved (9096 rows).
+2026-12-24 18:11:13 | INFO    | STAGE 2/3 | Refreshing 15 videos at the 8h mark (1 batched calls).
+2026-12-24 18:11:13 | INFO    | STAGE 2/3 | 8h checkpoint: 15 updated, 0 dead.
+2026-12-24 18:11:17 | DEBUG   | Dataset saved (9096 rows).
+2026-12-24 18:11:18 | INFO    | STAGE 2/3 | Refreshing 7 videos at the 24h mark (1 batched calls).
+2026-12-24 18:11:18 | INFO    | STAGE 2/3 | 24h checkpoint: 6 updated, 1 dead.
+2026-12-24 18:11:22 | DEBUG   | Dataset saved (9096 rows).
+2026-12-24 18:11:22 | INFO    | STAGE 4 | Labelled 23 rows -> 1 viral / 22 non-viral (2 dead).
+2026-12-24 18:11:27 | DEBUG   | Dataset saved (9096 rows).
+2026-12-24 18:11:27 | INFO    | STAGE 5 | Training on 7993 rows (830 viral / 7163 non-viral), pos_weight=8.63, device=cpu
+2026-12-24 18:11:32 | INFO    |   Early stopping at epoch 45 (best val loss 0.4179).
+2026-12-24 18:11:32 | INFO    | STAGE 5 | CV baselines — logreg v2 ROC-AUC 0.9603 / PR-AUC 0.6576 | views/subs only ROC-AUC 0.9502
+2026-12-24 18:11:32 | INFO    | STAGE 5 | Validation — acc 0.893 | prec 0.492 | rec 0.982 | f1 0.656 | auc 0.969
+2026-12-24 18:11:32 | DEBUG   | Artefacts persisted to /home/runner/work/Bachelor-Thesislast/Bachelor-Thesislast/models
+2026-12-24 18:11:32 | INFO    | STAGE 6 | Scored 15 videos — 4 flagged as likely viral (mean p=0.307).
+2026-12-24 18:11:37 | DEBUG   | Dataset saved (9096 rows).
+2026-12-24 18:11:37 | INFO    | ------------------------------------------------------------------------------
+2026-12-24 18:11:37 | INFO    | DASHBOARD | rows=9096 | pending=1085 | labelled=8011 (viral=834, 10.4%) | scored=8435
+2026-12-24 18:11:37 | INFO    | DASHBOARD | quota used=510/10000 units
+2026-12-24 18:11:37 | INFO    | ------------------------------------------------------------------------------
+2026-12-24 18:11:37 | INFO    | Exiting after a single cycle.
